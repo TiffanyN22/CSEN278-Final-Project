@@ -50,12 +50,14 @@
     <% end %>
 
     <% @upcoming_new_events.each do |event| %>
-      <%= render event %>
-      <p>
-        <%= link_to "View event details", event %>
-        <br/>
-        <%= link_to "Register for event", new_registration_path(event_id: event.id) %>
-      </p>
+      <div class="<%= cycle('list_line even', 'list_line_odd') %>">
+        <%= render event %>
+        <p style="margin: 0;">
+          <%= link_to "View event details", event %>
+          <br/>
+          <%= link_to "Register for event", new_registration_path(event_id: event.id) %>
+        </p>
+      </div>
     <% end %>
   </div>
 </div> 

@@ -9,6 +9,7 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
+ /* Navbar */
  .navbar {
   display: flex;
   justify-content: space-between;
@@ -16,6 +17,8 @@
   padding: 12px 24px;
   background-color: #5d005c;
   color: #ffffff;
+  position: sticky;
+  top: 0;
 }
 
 .navbar-left,
@@ -33,7 +36,7 @@
 }
 
 .nav-link {
-  color: #e5e7eb;
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -44,8 +47,8 @@
 
 .nav-button {
   background: none;
-  border: 1px solid #9ca3af;
-  color: #ffffff;
+  border: 1px solid #fff5c7;
+  color: #fff5c7;
   padding: 4px 10px;
   border-radius: 4px;
   cursor: pointer;
@@ -53,4 +56,25 @@
 
 .main-content {
   padding: 20px 24px;
+}
+
+/* Whole page settings */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.main-content {
+  background-color: #ffd9f6; 
+  min-height: 100vh;
+  padding: 10px 32px;
+  color: #450044;
+}
+
+.main-content input,
+.main-content textarea,
+.main-content select {
+  background-color: #ffffff; 
+  color: #450044; 
+  border: 1px solid #bcccdc;
 }

@@ -8,3 +8,13 @@
   border-right: 1px solid #ccc;
   padding-right: 20px;
 }
+
+.list_line.even {
+  background-color: #f3eaca;
+  padding: 10px;
+}
+
+.list_line_odd { 
+  background-color: #f5d8be;
+  padding: 10px;
+}
