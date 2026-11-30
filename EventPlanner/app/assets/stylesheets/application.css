@@ -8,3 +8,49 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #5d005c;
+  color: #ffffff;
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-brand {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #fff5c7;
+  text-decoration: none;
+}
+
+.nav-link {
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.nav-button {
+  background: none;
+  border: 1px solid #9ca3af;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.main-content {
+  padding: 20px 24px;
+}

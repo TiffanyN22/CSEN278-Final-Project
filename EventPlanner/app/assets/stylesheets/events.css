@@ -1,0 +1,10 @@
+.events_container {
+  display: grid;
+  grid-template-columns: max-content 1fr; 
+  gap: 20px;
+}
+
+.events_container > :first-child {
+  border-right: 1px solid #ccc;
+  padding-right: 20px;
+}
