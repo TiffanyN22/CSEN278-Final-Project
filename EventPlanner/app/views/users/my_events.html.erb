@@ -50,8 +50,12 @@
 <div id="past-events">
   <% if @past_events.any? %>
     <% @past_events.each do |event| %>
-      <%= render event %>
-      <div> <%= link_to "Show this event", event %> </div>
+      <div class="<%= cycle('list_line even', 'list_line_odd') %>">
+        <%= render event %>
+        <div class="event-actions">
+          <%= button_to "Show this event", event, method: :get %>
+        </div>
+      </div>
     <% end %>
   <% else %>
     <p>No past events yet.</p>

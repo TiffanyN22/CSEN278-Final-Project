@@ -29,7 +29,10 @@
 
   <div>
     <strong>Organizer:</strong>
-    <%= @event.organizer_id %>
+    <%= @event.organizer&.username %>
+    <% if @event.organizer&.email.present? %>
+      (<%= mail_to @event.organizer.email %>)
+    <% end %>
   </div>
 
   <div>

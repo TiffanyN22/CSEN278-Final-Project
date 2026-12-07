@@ -111,3 +111,25 @@ input[type="button"]:hover {
 .event-actions form {
   margin: 0;
 }
+
+button,
+input[type="submit"],
+a.button {
+  display: inline-block;
+  background-color: #5d005c; 
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover,
+a.button:hover {
+  opacity: 0.9;
+}

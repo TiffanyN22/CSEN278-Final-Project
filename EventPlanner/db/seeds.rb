@@ -19,8 +19,8 @@ puts "Seeding sample users..."
 tiffany = User.find_by(username: "Tiffany") || User.find_by(email: "tiffany@scu.edu") || User.create!(
   username: "Tiffany",
   email: "tiffany@scu.edu",
-  password: "password123",
-  password_confirmation: "password123"
+  password: "Password123",
+  password_confirmation: "Password123"
 )
 
 calissa = User.find_by(username: "Calissa") || User.find_by(email: "calissa@scu.edu") || User.create!(
