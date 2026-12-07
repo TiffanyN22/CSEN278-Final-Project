@@ -1,7 +1,7 @@
 class EventsController < ApplicationController
   before_action :set_event, only: %i[ show edit update destroy ]
   before_action :require_login
-  before_action :authorize_organizer!, only: %i[ edit update destroy ]
+  before_action :authorize_organizer, only: %i[ edit update destroy ]
 
   # GET /events or /events.json
   def index
@@ -31,6 +31,9 @@ class EventsController < ApplicationController
 
   # GET /events/1 or /events/1.json
   def show
+    if logged_in? && @event.organizer == current_user
+      @attendee_registrations = @event.registrations.where(cancelled: [false, nil]).includes(:user)
+    end
   end
 
   # GET /events/new

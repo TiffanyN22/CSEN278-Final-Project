@@ -6,7 +6,7 @@
 
 <br>
 
-<div>
-  <%= link_to "Show this event", @event %> |
-  <%= link_to "Back to events", events_path %>
+<div class="event-actions">
+  <%= button_to "Show this event", @event, method: :get %>
+  <%= button_to "Back to events", events_path, method: :get %>
 </div>

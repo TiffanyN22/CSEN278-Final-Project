@@ -2,9 +2,8 @@
 
 <%= render @user %>
 
-<div>
-  <%= link_to "Edit this user", edit_user_path(@user) %> |
-  <%= link_to "Back to users", users_path %>
+<div class="event-actions">
+  <%= button_to "Edit your profile", edit_user_path(@user), method: :get %>
 
-  <%= button_to "Destroy this user", @user, method: :delete %>
+  <%= button_to "Delete your account", @user, method: :delete %>
 </div>

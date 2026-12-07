@@ -41,9 +41,33 @@
 
 <div>
   <% if logged_in? && @event.organizer == current_user %>
-    <%= link_to "Edit this event", edit_event_path(@event) %>
-    <%= button_to "Destroy this event", @event, method: :delete %>
+    <div class="event-actions">
+      <%= button_to "Edit this event", edit_event_path(@event), method: :get %>
+      <%= button_to "Destroy this event", @event, method: :delete %>
+    </div>
   <% end %>
-
-  <%= link_to "Back to events", events_path %>
 </div>
+
+<% if logged_in? && @event.organizer == current_user %>
+  <h2>Registered Attendees</h2>
+
+  <div id="event-attendees">
+    <% if @attendee_registrations.any? %>
+      <% reset_cycle %>
+      <% @attendee_registrations.each do |registration| %>
+        <div class="<%= cycle('list_line even', 'list_line_odd') %>">
+          <h3><%= registration.user.username %></h3>
+          <p><strong>Email:</strong> <%= registration.user.email %></p>
+          <% if registration.notes.present? %>
+            <p><strong>Notes:</strong> <%= registration.notes %></p>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p>No one has signed up for this event yet.</p>
+    <% end %>
+  </div>
+<% end %>
+
+<br/>
+<%= button_to "Back to events", events_path, method: :get %>

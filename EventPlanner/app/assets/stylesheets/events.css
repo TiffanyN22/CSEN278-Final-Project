@@ -18,3 +18,11 @@
   background-color: #f5d8be;
   padding: 10px;
 }
+
+#event-attendees h3 {
+  margin: 0 0 4px 0;
+}
+
+#event-attendees p {
+  margin: 2px 0;
+}

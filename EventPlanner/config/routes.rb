@@ -8,7 +8,7 @@ Rails.application.routes.draw do
   end
   resources :events
   resources :categories
-  resources :users
+  resources :users, except: [:index]
 
   root "sessions#new" # make the log in page the default
 
