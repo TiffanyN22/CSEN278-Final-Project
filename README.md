@@ -11,6 +11,7 @@ This application is built around four core models: `User`, `Event`, `Registratio
 ## How to Run the Application
 This application can be started cloning the repository on a device with Ruby on Rails installd and navigatiing into the `EventPlanner` directory. If needed, install dependencies by running `bundle install`, set up the database using `rails db:migrate`, and load sample data by running `rails db:seed`. Afterwards, run the command `rails server` to start up the server, and visit the localhost url to view the web page.
 
+A deployed version of this application using AWS EC2 can also be found at http://127.0.0.1:3000.
 ### Log in 
 Upon opening the application, the user will be automatically directed to the log in screen, where they can login with an existing username/password or sign up to create a new account. The password will be stored in the database as a digest.
 ![App Screenshot](ReadMeScreenshots/LogIn.png)
