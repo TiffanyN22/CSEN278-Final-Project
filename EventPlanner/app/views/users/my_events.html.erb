@@ -5,34 +5,44 @@
 <h1>Upcoming Organized Events</h1>
 <div id="upcoming-organized-events">
   <% if @upcoming_organized_events.any? %>
+    <% reset_cycle %>
     <% @upcoming_organized_events.each do |event| %>
-      <%= render event %>
-      <div><%= link_to "Show this event", event %></div>
+      <div class="<%= cycle('list_line even', 'list_line_odd') %>">
+        <%= render event %>
+        <div class="event-actions">
+          <%= button_to "Show this event", event, method: :get %>
+        </div>
+      </div>
     <% end %>
   <% else %>
     <div>You have no upcoming organized events.</div>
   <% end %>
 </div>
 <br/>
-<%= link_to "Make a new event", new_event_path %>
+<%= button_to "Make a new event", new_event_path, method: :get %>
 
 <hr>
 
 <h1>Upcoming Registered Events</h1>
 <div id="upcoming-registered-events">
   <% if @upcoming_registered_events.any? %>
+    <% reset_cycle %>
     <% @upcoming_registered_events.each do |event| %>
-      <%= render event %>
-      <% registration = current_user.active_registrations.find_by(event: event) %>
-      <div><%= link_to "Show this event", event %> </div>
-      <div> <%= button_to "Cancel Registration", cancel_registration_path(registration), method: :patch, data: { turbo_confirm: "Are you sure you want to cancel your registration?" } %> </div>
+      <div class="<%= cycle('list_line even', 'list_line_odd') %>">
+        <%= render event %>
+        <% registration = current_user.active_registrations.find_by(event: event) %>
+        <div class="event-actions">
+          <%= button_to "Show this event", event, method: :get %>
+          <%= button_to "Cancel Registration", cancel_registration_path(registration), method: :patch, data: { turbo_confirm: "Are you sure you want to cancel your registration?" } %>
+        </div>
+      </div>
     <% end %>
   <% else %>
     <div>You aren't registered for any upcoming events.</div>
   <% end %>
 </div>
 <br/>
-<%= link_to "Register for a new event", events_path %>
+<%= button_to "Register for a new event", events_path, method: :get %>
 
 <hr>
 

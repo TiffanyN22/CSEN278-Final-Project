@@ -3,6 +3,7 @@ class Event < ApplicationRecord
   belongs_to :category, optional: true
   has_many :registrations, dependent: :destroy
   has_many :comments, dependent: :destroy
+  validates :name, :date, presence: true
 
   has_one_attached :preview_img
 
